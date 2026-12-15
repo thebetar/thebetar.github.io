@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Nothing on this page loads from elsewhere or sends anything. The invite key stays in the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0614">
+<title>Fyndyr invite</title>
+<style>
+	:root {
+		--bg: #0b0614;
+		--card: rgba(255, 255, 255, 0.06);
+		--line: rgba(255, 255, 255, 0.14);
+		--text: #f5f3ff;
+		--muted: #b9b3cc;
+		--green: #2dd36f;
+		--pink: #ff2bd6;
+		--cyan: #22e6ff;
+		--yellow: #ffc409;
+	}
+	* { box-sizing: border-box; }
+	html, body { margin: 0; min-height: 100%; }
+	body {
+		background:
+			radial-gradient(60vmax 40vmax at 10% -10%, rgba(255, 43, 214, 0.28), transparent 60%),
+			radial-gradient(60vmax 40vmax at 110% 10%, rgba(34, 230, 255, 0.22), transparent 60%),
+			radial-gradient(50vmax 40vmax at 50% 120%, rgba(45, 211, 111, 0.18), transparent 60%),
+			var(--bg);
+		background-attachment: fixed;
+		color: var(--text);
+		font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+	main {
+		max-width: 28rem;
+		margin: 0 auto;
+		padding: max(2rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+	.brand {
+		font-weight: 900;
+		font-size: 2.6rem;
+		letter-spacing: 0.04em;
+		margin: 0;
+		color: #fff;
+		text-shadow: 0 0 6px var(--pink), 0 0 18px var(--pink), 0 0 36px rgba(255, 43, 214, 0.6);
+	}
+	.dots {
+		display: flex;
+		gap: 6px;
+		margin-top: -0.5rem;
+	}
+	.dots span {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--cyan);
+		box-shadow: 0 0 10px var(--cyan);
+		animation: blink 1.6s infinite ease-in-out;
+	}
+	.dots span:nth-child(2) { background: var(--green); box-shadow: 0 0 10px var(--green); animation-delay: 0.2s; }
+	.dots span:nth-child(3) { background: var(--yellow); box-shadow: 0 0 10px var(--yellow); animation-delay: 0.4s; }
+	.dots span:nth-child(4) { background: var(--pink); box-shadow: 0 0 10px var(--pink); animation-delay: 0.6s; }
+	@keyframes blink { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+	@media (prefers-reduced-motion: reduce) { .dots span { animation: none; opacity: 1; } }
+	h1 { font-size: 1.6rem; line-height: 1.25; margin: 0; }
+	p { margin: 0; }
+	.lead { color: var(--muted); }
+	.card {
+		background: var(--card);
+		border: 1px solid var(--line);
+		border-radius: 1.25rem;
+		padding: 1.25rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+	}
+	.button {
+		display: block;
+		width: 100%;
+		min-height: 3.5rem;
+		padding: 0.9rem 1.2rem;
+		border-radius: 1rem;
+		border: 2px solid transparent;
+		font: inherit;
+		font-weight: 800;
+		font-size: 1.15rem;
+		text-align: center;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	.primary {
+		background: var(--green);
+		color: #04140a;
+		box-shadow: 0 0 0 1px rgba(45, 211, 111, 0.5), 0 0 22px rgba(45, 211, 111, 0.55);
+	}
+	.secondary {
+		background: transparent;
+		color: var(--yellow);
+		border-color: var(--yellow);
+		font-size: 1.05rem;
+		min-height: 3.1rem;
+	}
+	.link {
+		background: none;
+		border: 0;
+		padding: 0.5rem;
+		color: var(--cyan);
+		font: inherit;
+		font-size: 0.95rem;
+		text-decoration: underline;
+		cursor: pointer;
+		align-self: center;
+	}
+	.button:focus-visible, .link:focus-visible {
+		outline: 3px solid var(--cyan);
+		outline-offset: 3px;
+	}
+	.small { font-size: 0.9rem; color: var(--muted); }
+	.note {
+		border-left: 4px solid var(--cyan);
+		padding: 0.6rem 0 0.6rem 0.9rem;
+		color: var(--text);
+	}
+	.center { text-align: center; }
+	[hidden] { display: none !important; }
+	footer { font-size: 0.85rem; color: var(--muted); text-align: center; }
+	footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+	<div>
+		<p class="brand" aria-hidden="true">FYNDYR</p>
+		<div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+	</div>
+
+	<h1 id="title">You're invited to a Fyndyr group</h1>
+	<p class="lead" id="lead">Fyndyr helps your group find each other at festivals, even without signal. No account needed.</p>
+
+	<section class="card" id="actions">
+		<p class="note" id="platform-note" hidden></p>
+		<a class="button primary" id="get" href="https://play.google.com/store/apps/details?id=nl.vonkprogramming.fyndyr&amp;referrer=utm_source%3Dfyndyr_invite">Get Fyndyr</a>
+		<p class="small center" id="get-sub">Free on Google Play. Open Fyndyr after installing to join.</p>
+		<a class="button secondary" id="have" href="#" hidden>I already have Fyndyr</a>
+		<button type="button" class="link" id="copy" hidden>Copy invite</button>
+		<p class="small center" id="status" role="status" aria-live="polite"></p>
+	</section>
+
+	<p class="small center" id="privacy" hidden>Your invite stays in this browser. It is never sent to a server.</p>
+
+	<footer><a href="../" id="about">About Fyndyr</a></footer>
+</main>
+
+<script>
+(function () {
+	'use strict';
+
+	var PACKAGE = 'nl.vonkprogramming.fyndyr';
+	var PLAY_URL = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
+	// Only this non-secret marker goes through Play. The key never leaves the page except to the clipboard.
+	var PLAY_INVITE_URL = PLAY_URL + '&referrer=utm_source%3Dfyndyr_invite';
+	var JOIN_URL = 'https://thebetar.github.io/fyndyr/join/';
+
+	var TEXT = {
+		en: {
+			title: "You're invited to a Fyndyr group",
+			titleNoKey: 'Find your friends, even without signal',
+			lead: 'Fyndyr helps your group find each other at festivals, even without signal. No account needed.',
+			leadNoKey: 'Fyndyr is a free Android app for festivals: a flashing sign, an offline Bluetooth group chat and a compass that points at your friends. No account, no servers.',
+			get: 'Get Fyndyr',
+			getSub: 'Free on Google Play. Open Fyndyr after installing to join.',
+			getSubNoKey: 'Free on Google Play.',
+			have: 'I already have Fyndyr',
+			copy: 'Copy invite',
+			copied: 'Invite copied. Open Fyndyr and paste it in the join screen.',
+			copyFailed: 'Could not copy. Press and hold the address bar to copy this link instead.',
+			privacy: 'Your invite stays in this browser. It is never sent to a server.',
+			ios: 'Fyndyr is Android only for now. You can still stay with the group: ask a friend with Android to keep you posted.',
+			iosNoKey: 'Fyndyr is Android only for now.',
+			desktop: 'Open this invite link on your Android phone to join the group. You can already install Fyndyr on your phone from Google Play here.',
+			about: 'About Fyndyr',
+			pageTitle: 'Fyndyr invite'
+		},
+		nl: {
+			title: 'Je bent uitgenodigd voor een Fyndyr-groep',
+			titleNoKey: 'Vind je vrienden, ook zonder bereik',
+			lead: 'Met Fyndyr vind je elkaar terug op festivals, ook zonder bereik. Geen account nodig.',
+			leadNoKey: 'Fyndyr is een gratis Android-app voor festivals: een knipperend bord, een offline groepschat via Bluetooth en een kompas dat naar je vrienden wijst. Geen account, geen servers.',
+			get: 'Download Fyndyr',
+			getSub: 'Gratis in Google Play. Open Fyndyr na het installeren om mee te doen.',
+			getSubNoKey: 'Gratis in Google Play.',
+			have: 'Ik heb Fyndyr al',
+			copy: 'Uitnodiging kopiëren',
+			copied: 'Uitnodiging gekopieerd. Open Fyndyr en plak hem in het scherm om mee te doen.',
+			copyFailed: 'Kopiëren lukte niet. Houd de adresbalk ingedrukt om deze link te kopiëren.',
+			privacy: 'Je uitnodiging blijft in deze browser. Hij wordt nooit naar een server gestuurd.',
+			ios: 'Fyndyr is voorlopig alleen voor Android. Je kunt toch bij de groep blijven: vraag een vriend met Android om je op de hoogte te houden.',
+			iosNoKey: 'Fyndyr is voorlopig alleen voor Android.',
+			desktop: 'Open deze uitnodigingslink op je Android-telefoon om mee te doen. Via Google Play kun je Fyndyr hier alvast op je telefoon zetten.',
+			about: 'Over Fyndyr',
+			pageTitle: 'Fyndyr-uitnodiging'
+		},
+		de: {
+			title: 'Du bist zu einer Fyndyr-Gruppe eingeladen',
+			titleNoKey: 'Finde deine Freunde, auch ohne Empfang',
+			lead: 'Mit Fyndyr findet ihr euch auf Festivals wieder, auch ohne Empfang. Kein Konto nötig.',
+			leadNoKey: 'Fyndyr ist eine kostenlose Android-App für Festivals: ein blinkendes Schild, ein Offline-Gruppenchat über Bluetooth und ein Kompass, der auf deine Freunde zeigt. Kein Konto, keine Server.',
+			get: 'Fyndyr holen',
+			getSub: 'Kostenlos bei Google Play. Öffne Fyndyr nach der Installation, um beizutreten.',
+			getSubNoKey: 'Kostenlos bei Google Play.',
+			have: 'Ich habe Fyndyr schon',
+			copy: 'Einladung kopieren',
+			copied: 'Einladung kopiert. Öffne Fyndyr und füge sie beim Beitreten ein.',
+			copyFailed: 'Kopieren hat nicht geklappt. Halte die Adressleiste gedrückt, um diesen Link zu kopieren.',
+			privacy: 'Deine Einladung bleibt in diesem Browser. Sie wird nie an einen Server gesendet.',
+			ios: 'Fyndyr gibt es vorerst nur für Android. Du kannst trotzdem bei der Gruppe bleiben: Bitte jemanden mit Android, dich auf dem Laufenden zu halten.',
+			iosNoKey: 'Fyndyr gibt es vorerst nur für Android.',
+			desktop: 'Öffne diesen Einladungslink auf deinem Android-Handy, um beizutreten. Über Google Play kannst du Fyndyr hier schon auf dein Handy installieren.',
+			about: 'Über Fyndyr',
+			pageTitle: 'Fyndyr-Einladung'
+		}
+	};
+
+	function pickLanguage() {
+		var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+		for (var i = 0; i < langs.length; i++) {
+			var code = String(langs[i] || '').toLowerCase().split('-')[0];
+			if (TEXT[code]) {
+				return code;
+			}
+		}
+		return 'en';
+	}
+
+	function detectPlatform() {
+		var ua = navigator.userAgent || '';
+		// iPadOS reports itself as a Mac, but a Mac has no touch screen.
+		var isIos = /iPhone|iPad|iPod/i.test(ua) ||
+			(/Macintosh|MacIntel/.test(ua + ' ' + (navigator.platform || '')) && navigator.maxTouchPoints > 1);
+		if (isIos) {
+			return 'ios';
+		}
+		if (/Android/i.test(ua)) {
+			return 'android';
+		}
+		return 'desktop';
+	}
+
+	/** A group key is 32 bytes in base64url: exactly 43 characters. */
+	function readKey() {
+		var raw = (location.hash || '').replace(/^#/, '');
+		try {
+			raw = decodeURIComponent(raw);
+		} catch (e) {
+			// Keep the raw value.
+		}
+		raw = raw.trim();
+		return /^[A-Za-z0-9_-]{43}$/.test(raw) ? raw : null;
+	}
+
+	var lang = pickLanguage();
+	var t = TEXT[lang];
+	var platform = detectPlatform();
+	var key = readKey();
+	var inviteUrl = key ? JOIN_URL + '#' + key : null;
+
+	var el = function (id) { return document.getElementById(id); };
+	var title = el('title');
+	var lead = el('lead');
+	var note = el('platform-note');
+	var get = el('get');
+	var getSub = el('get-sub');
+	var have = el('have');
+	var copy = el('copy');
+	var status = el('status');
+	var privacy = el('privacy');
+
+	document.documentElement.lang = lang;
+	document.title = t.pageTitle;
+	el('about').textContent = t.about;
+	title.textContent = key ? t.title : t.titleNoKey;
+	lead.textContent = key ? t.lead : t.leadNoKey;
+	get.textContent = t.get;
+	have.textContent = t.have;
+	copy.textContent = t.copy;
+	privacy.textContent = t.privacy;
+
+	function fallbackCopy(text) {
+		var area = document.createElement('textarea');
+		area.value = text;
+		area.setAttribute('readonly', '');
+		area.setAttribute('aria-hidden', 'true');
+		area.style.position = 'fixed';
+		area.style.top = '0';
+		area.style.left = '0';
+		area.style.opacity = '0';
+		document.body.appendChild(area);
+		area.select();
+		area.setSelectionRange(0, text.length);
+		var ok = false;
+		try {
+			ok = document.execCommand('copy');
+		} catch (e) {
+			ok = false;
+		}
+		document.body.removeChild(area);
+		return ok;
+	}
+
+	/** Resolves true when the text is on the clipboard. Never rejects. */
+	function copyText(text) {
+		if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+			return navigator.clipboard.writeText(text).then(
+				function () { return true; },
+				function () { return fallbackCopy(text); }
+			);
+		}
+		return Promise.resolve(fallbackCopy(text));
+	}
+
+	if (platform === 'ios') {
+		// Fyndyr is Android only: no store link, no copy or open-app buttons.
+		note.textContent = key ? t.ios : t.iosNoKey;
+		note.hidden = false;
+		get.hidden = true;
+		getSub.hidden = true;
+		return;
+	}
+
+	if (!key) {
+		get.href = PLAY_URL;
+		getSub.textContent = t.getSubNoKey;
+		return;
+	}
+
+	privacy.hidden = false;
+	copy.hidden = false;
+	copy.addEventListener('click', function () {
+		copyText(inviteUrl).then(function (ok) {
+			status.textContent = ok ? t.copied : t.copyFailed;
+		});
+	});
+
+	if (platform === 'desktop') {
+		note.textContent = t.desktop;
+		note.hidden = false;
+		get.href = PLAY_URL;
+		getSub.textContent = t.getSubNoKey;
+		return;
+	}
+
+	// Android: copy the invite first, so the app can pick it up on its first launch after installing.
+	getSub.textContent = t.getSub;
+	get.href = PLAY_INVITE_URL;
+	get.addEventListener('click', function (event) {
+		event.preventDefault();
+		copyText(inviteUrl).then(function () {
+			location.href = PLAY_INVITE_URL;
+		});
+	});
+
+	// Chrome hands an intent:// link straight to the app, without loading anything.
+	have.href = 'intent://thebetar.github.io/fyndyr/join/?k=' + encodeURIComponent(key) +
+		'#Intent;scheme=https;package=' + PACKAGE + ';end';
+	have.hidden = false;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- No tracking: nothing on this page loads from elsewhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0614">
+<meta name="description" content="Fyndyr helps festival groups find each other without mobile signal: a flashing sign, an offline Bluetooth group chat and a compass that points at your friends.">
+<title>Fyndyr: find your friends, even without signal</title>
+<style>
+	:root {
+		--bg: #0b0614;
+		--card: rgba(255, 255, 255, 0.06);
+		--line: rgba(255, 255, 255, 0.14);
+		--text: #f5f3ff;
+		--muted: #b9b3cc;
+		--green: #2dd36f;
+		--pink: #ff2bd6;
+		--cyan: #22e6ff;
+		--yellow: #ffc409;
+	}
+	* { box-sizing: border-box; }
+	html, body { margin: 0; min-height: 100%; }
+	body {
+		background:
+			radial-gradient(60vmax 40vmax at 10% -10%, rgba(255, 43, 214, 0.28), transparent 60%),
+			radial-gradient(60vmax 40vmax at 110% 10%, rgba(34, 230, 255, 0.22), transparent 60%),
+			radial-gradient(50vmax 40vmax at 50% 120%, rgba(45, 211, 111, 0.18), transparent 60%),
+			var(--bg);
+		background-attachment: fixed;
+		color: var(--text);
+		font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+	main {
+		max-width: 34rem;
+		margin: 0 auto;
+		padding: max(2rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+	.brand {
+		font-weight: 900;
+		font-size: 3rem;
+		letter-spacing: 0.04em;
+		margin: 0;
+		color: #fff;
+		text-shadow: 0 0 6px var(--pink), 0 0 18px var(--pink), 0 0 36px rgba(255, 43, 214, 0.6);
+	}
+	h2 { font-size: 1.5rem; line-height: 1.25; margin: 0; }
+	p { margin: 0; }
+	.lead { color: var(--muted); }
+	ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+	li {
+		background: var(--card);
+		border: 1px solid var(--line);
+		border-radius: 1rem;
+		padding: 0.9rem 1rem;
+	}
+	li strong { display: block; }
+	li:nth-child(1) strong { color: var(--pink); }
+	li:nth-child(2) strong { color: var(--cyan); }
+	li:nth-child(3) strong { color: var(--yellow); }
+	li:nth-child(4) strong { color: var(--green); }
+	.button {
+		display: block;
+		padding: 0.95rem 1.2rem;
+		border-radius: 1rem;
+		background: var(--green);
+		color: #04140a;
+		font-weight: 800;
+		font-size: 1.15rem;
+		text-align: center;
+		text-decoration: none;
+		box-shadow: 0 0 0 1px rgba(45, 211, 111, 0.5), 0 0 22px rgba(45, 211, 111, 0.55);
+	}
+	.button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+	.small { font-size: 0.9rem; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<main>
+	<h1 class="brand">FYNDYR</h1>
+	<h2>Find your friends, even without signal</h2>
+	<p class="lead">At a festival the network is gone the moment you need it. Fyndyr works without it.</p>
+	<ul>
+		<li><strong>Flashing sign</strong>Turn your screen into a bright LED-style sign your friends can spot in the crowd.</li>
+		<li><strong>Offline group chat</strong>Short messages hop from phone to phone over Bluetooth, no mobile signal needed.</li>
+		<li><strong>Compass to a friend</strong>See which way to walk and how many meters to go.</li>
+		<li><strong>Private by design</strong>No account, no servers, no tracking. Group messages and locations are encrypted with a key only your group has.</li>
+	</ul>
+	<a class="button" href="https://play.google.com/store/apps/details?id=nl.vonkprogramming.fyndyr">Get Fyndyr on Google Play</a>
+	<p class="small">Free. Android only for now.</p>
+</main>
+</body>
+</html>

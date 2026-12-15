@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "nl.vonkprogramming.fyndyr",
+      "sha256_cert_fingerprints": [
+        "8F:92:A9:B9:22:68:5E:F2:7C:15:3B:04:92:03:BF:7E:2C:E5:DC:FC:88:05:18:2E:4E:8A:94:25:4F:E6:9F:95",
+        "B0:40:D3:8F:98:F4:B1:BB:B8:56:39:6D:A9:11:80:19:CD:EC:07:EA:F6:1F:FD:73:F3:45:6B:17:54:16:97:AA",
+        "64:B1:8B:2D:CE:06:50:23:35:50:05:0D:D2:63:20:A5:BB:03:DC:F2:FD:89:FB:7D:53:FA:8B:49:C0:09:1A:50",
+        "AF:E8:4F:FC:A1:94:D7:F2:81:35:01:D2:05:08:CF:AB:E3:5E:9C:13:BA:CD:50:46:1F:AF:70:73:58:12:FC:D0"
+      ]
+    }
+  }
+]
