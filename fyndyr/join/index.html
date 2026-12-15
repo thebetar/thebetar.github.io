@@ -225,14 +225,72 @@
 			desktop: 'Öffne diesen Einladungslink auf deinem Android-Handy, um beizutreten. Über Google Play kannst du Fyndyr hier schon auf dein Handy installieren.',
 			about: 'Über Fyndyr',
 			pageTitle: 'Fyndyr-Einladung'
+		},
+		pl: {
+			title: 'Masz zaproszenie do grupy w Fyndyr',
+			titleNoKey: 'Znajdź znajomych nawet bez zasięgu',
+			lead: 'Z Fyndyr odnajdziecie się na festiwalu, nawet bez zasięgu. Konto nie jest potrzebne.',
+			leadNoKey: 'Fyndyr to darmowa aplikacja na Androida na festiwale: migający napis, czat grupowy przez Bluetooth bez internetu i kompas, który wskazuje znajomych. Bez konta, bez serwerów.',
+			get: 'Pobierz Fyndyr',
+			getSub: 'Za darmo w Google Play. Po instalacji otwórz Fyndyr, żeby dołączyć.',
+			getSubNoKey: 'Za darmo w Google Play.',
+			have: 'Mam już Fyndyr',
+			copy: 'Kopiuj zaproszenie',
+			copied: 'Skopiowano zaproszenie. Otwórz Fyndyr i wklej je na ekranie dołączania.',
+			copyFailed: 'Nie udało się skopiować. Przytrzymaj pasek adresu, żeby skopiować ten link.',
+			privacy: 'Twoje zaproszenie zostaje w tej przeglądarce. Nigdy nie trafia na żaden serwer.',
+			ios: 'Fyndyr działa na razie tylko na Androidzie. Możesz jednak trzymać się grupy: poproś kogoś z Androidem, żeby informował Cię na bieżąco.',
+			iosNoKey: 'Fyndyr działa na razie tylko na Androidzie.',
+			desktop: 'Otwórz ten link z zaproszeniem na telefonie z Androidem, żeby dołączyć do grupy. Fyndyr możesz już teraz zainstalować na telefonie przez Google Play.',
+			about: 'O Fyndyr',
+			pageTitle: 'Zaproszenie do Fyndyr'
+		},
+		fr: {
+			title: 'On vous invite dans un groupe Fyndyr',
+			titleNoKey: 'Retrouvez vos amis, même sans réseau',
+			lead: 'Fyndyr aide votre groupe à se retrouver en festival, même sans réseau. Aucun compte nécessaire.',
+			leadNoKey: 'Fyndyr est une app Android gratuite pour les festivals : un panneau clignotant, un chat de groupe hors ligne en Bluetooth et une boussole qui pointe vers vos amis. Sans compte, sans serveurs.',
+			get: 'Télécharger Fyndyr',
+			getSub: 'Gratuit sur Google Play. Ouvrez Fyndyr après l’installation pour rejoindre le groupe.',
+			getSubNoKey: 'Gratuit sur Google Play.',
+			have: 'J’ai déjà Fyndyr',
+			copy: 'Copier l’invitation',
+			copied: 'Invitation copiée. Ouvrez Fyndyr et collez-la dans l’écran Rejoindre.',
+			copyFailed: 'Impossible de copier. Appuyez longuement sur la barre d’adresse pour copier ce lien.',
+			privacy: 'Votre invitation reste dans ce navigateur. Elle n’est jamais envoyée à un serveur.',
+			ios: 'Fyndyr n’existe pour l’instant que sur Android. Vous pouvez quand même rester avec le groupe : demandez à un ami sous Android de vous tenir au courant.',
+			iosNoKey: 'Fyndyr n’existe pour l’instant que sur Android.',
+			desktop: 'Ouvrez ce lien d’invitation sur votre téléphone Android pour rejoindre le groupe. Vous pouvez déjà installer Fyndyr sur votre téléphone depuis Google Play.',
+			about: 'À propos de Fyndyr',
+			pageTitle: 'Invitation Fyndyr'
+		},
+		es: {
+			title: 'Te han invitado a un grupo de Fyndyr',
+			titleNoKey: 'Encuentra a tus amigos, incluso sin cobertura',
+			lead: 'Fyndyr ayuda a tu grupo a encontrarse en los festivales, incluso sin cobertura. No necesitas cuenta.',
+			leadNoKey: 'Fyndyr es una app gratuita para Android pensada para festivales: un cartel parpadeante, un chat de grupo sin conexión por Bluetooth y una brújula que apunta a tus amigos. Sin cuenta, sin servidores.',
+			get: 'Descarga Fyndyr',
+			getSub: 'Gratis en Google Play. Abre Fyndyr después de instalarla para unirte.',
+			getSubNoKey: 'Gratis en Google Play.',
+			have: 'Ya tengo Fyndyr',
+			copy: 'Copiar invitación',
+			copied: 'Invitación copiada. Abre Fyndyr y pégala en la pantalla para unirte.',
+			copyFailed: 'No se pudo copiar. Mantén pulsada la barra de direcciones para copiar este enlace.',
+			privacy: 'Tu invitación se queda en este navegador. Nunca se envía a ningún servidor.',
+			ios: 'Por ahora Fyndyr solo está disponible para Android. Aun así puedes seguir con el grupo: pide a un amigo con Android que te mantenga al tanto.',
+			iosNoKey: 'Por ahora Fyndyr solo está disponible para Android.',
+			desktop: 'Abre este enlace de invitación en tu móvil Android para unirte al grupo. Desde Google Play ya puedes instalar Fyndyr en tu móvil.',
+			about: 'Acerca de Fyndyr',
+			pageTitle: 'Invitación a Fyndyr'
 		}
 	};
 
 	function pickLanguage() {
 		var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
 		for (var i = 0; i < langs.length; i++) {
-			var code = String(langs[i] || '').toLowerCase().split('-')[0];
-			if (TEXT[code]) {
+			// Match on the primary subtag only, so pl-PL, fr-BE and es-MX all count.
+			var code = String(langs[i] || '').toLowerCase().split(/[-_]/)[0];
+			if (Object.prototype.hasOwnProperty.call(TEXT, code)) {
 				return code;
 			}
 		}

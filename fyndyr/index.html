@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- No tracking: nothing on this page loads from elsewhere. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<!-- No tracking: nothing on this page loads from elsewhere. The inline script only picks the language. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0614">
@@ -85,16 +85,139 @@
 <body>
 <main>
 	<h1 class="brand">FYNDYR</h1>
-	<h2>Find your friends, even without signal</h2>
-	<p class="lead">At a festival the network is gone the moment you need it. Fyndyr works without it.</p>
+	<h2 data-i18n="tagline">Find your friends, even without signal</h2>
+	<p class="lead" data-i18n="lead">At a festival the network is gone the moment you need it. Fyndyr works without it.</p>
 	<ul>
-		<li><strong>Flashing sign</strong>Turn your screen into a bright LED-style sign your friends can spot in the crowd.</li>
-		<li><strong>Offline group chat</strong>Short messages hop from phone to phone over Bluetooth, no mobile signal needed.</li>
-		<li><strong>Compass to a friend</strong>See which way to walk and how many meters to go.</li>
-		<li><strong>Private by design</strong>No account, no servers, no tracking. Group messages and locations are encrypted with a key only your group has.</li>
+		<li><strong data-i18n="f1t">Flashing sign</strong><span data-i18n="f1d">Turn your screen into a bright LED-style sign your friends can spot in the crowd.</span></li>
+		<li><strong data-i18n="f2t">Offline group chat</strong><span data-i18n="f2d">Short messages hop from phone to phone over Bluetooth, no mobile signal needed.</span></li>
+		<li><strong data-i18n="f3t">Compass to a friend</strong><span data-i18n="f3d">See which way to walk and how many meters to go.</span></li>
+		<li><strong data-i18n="f4t">Private by design</strong><span data-i18n="f4d">No account, no servers, no tracking. Group messages and locations are encrypted with a key only your group has.</span></li>
 	</ul>
-	<a class="button" href="https://play.google.com/store/apps/details?id=nl.vonkprogramming.fyndyr">Get Fyndyr on Google Play</a>
-	<p class="small">Free. Android only for now.</p>
+	<a class="button" href="https://play.google.com/store/apps/details?id=nl.vonkprogramming.fyndyr" data-i18n="cta">Get Fyndyr on Google Play</a>
+	<p class="small" data-i18n="note">Free. Android only for now.</p>
 </main>
+
+<script>
+(function () {
+	'use strict';
+
+	var TEXT = {
+		en: {
+			pageTitle: 'Fyndyr: find your friends, even without signal',
+			tagline: 'Find your friends, even without signal',
+			lead: 'At a festival the network is gone the moment you need it. Fyndyr works without it.',
+			f1t: 'Flashing sign',
+			f1d: 'Turn your screen into a bright LED-style sign your friends can spot in the crowd.',
+			f2t: 'Offline group chat',
+			f2d: 'Short messages hop from phone to phone over Bluetooth, no mobile signal needed.',
+			f3t: 'Compass to a friend',
+			f3d: 'See which way to walk and how many meters to go.',
+			f4t: 'Private by design',
+			f4d: 'No account, no servers, no tracking. Group messages and locations are encrypted with a key only your group has.',
+			cta: 'Get Fyndyr on Google Play',
+			note: 'Free. Android only for now.'
+		},
+		nl: {
+			pageTitle: 'Fyndyr: vind je vrienden, ook zonder bereik',
+			tagline: 'Vind je vrienden, ook zonder bereik',
+			lead: 'Op een festival valt het netwerk weg zodra je het nodig hebt. Fyndyr werkt zonder.',
+			f1t: 'Knipperend bord',
+			f1d: 'Maak van je scherm een fel ledbord dat je vrienden in de menigte zien.',
+			f2t: 'Offline groepschat',
+			f2d: 'Korte berichten springen via Bluetooth van telefoon naar telefoon, zonder mobiel bereik.',
+			f3t: 'Kompas naar een vriend',
+			f3d: 'Zie welke kant je op moet en hoeveel meter het nog is.',
+			f4t: 'Privé vanaf het begin',
+			f4d: 'Geen account, geen servers, geen tracking. Groepsberichten en locaties zijn versleuteld met een sleutel die alleen je groep heeft.',
+			cta: 'Download Fyndyr in Google Play',
+			note: 'Gratis. Voorlopig alleen voor Android.'
+		},
+		de: {
+			pageTitle: 'Fyndyr: Finde deine Freunde, auch ohne Empfang',
+			tagline: 'Finde deine Freunde, auch ohne Empfang',
+			lead: 'Auf einem Festival ist das Netz genau dann weg, wenn du es brauchst. Fyndyr funktioniert ohne.',
+			f1t: 'Blinkendes Schild',
+			f1d: 'Mach deinen Bildschirm zu einem hellen LED-Schild, das deine Freunde in der Menge sehen.',
+			f2t: 'Offline-Gruppenchat',
+			f2d: 'Kurze Nachrichten springen per Bluetooth von Handy zu Handy, ganz ohne Mobilfunkempfang.',
+			f3t: 'Kompass zu einem Freund',
+			f3d: 'Sieh, in welche Richtung du gehen musst und wie viele Meter es noch sind.',
+			f4t: 'Privat von Anfang an',
+			f4d: 'Kein Konto, keine Server, kein Tracking. Gruppennachrichten und Standorte sind mit einem Schlüssel verschlüsselt, den nur deine Gruppe hat.',
+			cta: 'Fyndyr bei Google Play holen',
+			note: 'Kostenlos. Vorerst nur für Android.'
+		},
+		pl: {
+			pageTitle: 'Fyndyr: znajdź znajomych nawet bez zasięgu',
+			tagline: 'Znajdź znajomych nawet bez zasięgu',
+			lead: 'Na festiwalu sieć znika dokładnie wtedy, gdy jej potrzebujesz. Fyndyr działa bez niej.',
+			f1t: 'Migający napis',
+			f1d: 'Zamień ekran w jasny napis w stylu LED, który znajomi wypatrzą w tłumie.',
+			f2t: 'Czat grupowy offline',
+			f2d: 'Krótkie wiadomości przeskakują z telefonu na telefon przez Bluetooth, bez zasięgu komórkowego.',
+			f3t: 'Kompas do znajomego',
+			f3d: 'Widzisz, w którą stronę iść i ile metrów zostało.',
+			f4t: 'Prywatność od podstaw',
+			f4d: 'Bez konta, bez serwerów, bez śledzenia. Wiadomości grupowe i lokalizacje są szyfrowane kluczem, który ma tylko Twoja grupa.',
+			cta: 'Pobierz Fyndyr z Google Play',
+			note: 'Za darmo. Na razie tylko na Androida.'
+		},
+		fr: {
+			pageTitle: 'Fyndyr : retrouvez vos amis, même sans réseau',
+			tagline: 'Retrouvez vos amis, même sans réseau',
+			lead: 'En festival, le réseau disparaît au moment où vous en avez besoin. Fyndyr fonctionne sans.',
+			f1t: 'Panneau clignotant',
+			f1d: 'Transformez votre écran en panneau lumineux façon LED que vos amis repèrent dans la foule.',
+			f2t: 'Chat de groupe hors ligne',
+			f2d: 'Les messages courts passent de téléphone en téléphone en Bluetooth, sans réseau mobile.',
+			f3t: 'Boussole vers un ami',
+			f3d: 'Voyez dans quelle direction marcher et combien de mètres il reste.',
+			f4t: 'Privé dès la conception',
+			f4d: 'Sans compte, sans serveurs, sans pistage. Les messages et positions du groupe sont chiffrés avec une clé que seul votre groupe possède.',
+			cta: 'Télécharger Fyndyr sur Google Play',
+			note: 'Gratuit. Uniquement sur Android pour l’instant.'
+		},
+		es: {
+			pageTitle: 'Fyndyr: encuentra a tus amigos, incluso sin cobertura',
+			tagline: 'Encuentra a tus amigos, incluso sin cobertura',
+			lead: 'En un festival, la red desaparece justo cuando la necesitas. Fyndyr funciona sin ella.',
+			f1t: 'Cartel parpadeante',
+			f1d: 'Convierte tu pantalla en un cartel luminoso tipo LED que tus amigos verán entre la multitud.',
+			f2t: 'Chat de grupo sin conexión',
+			f2d: 'Los mensajes cortos saltan de móvil en móvil por Bluetooth, sin cobertura.',
+			f3t: 'Brújula hacia un amigo',
+			f3d: 'Mira hacia dónde caminar y cuántos metros faltan.',
+			f4t: 'Privado desde el diseño',
+			f4d: 'Sin cuenta, sin servidores, sin rastreo. Los mensajes y ubicaciones del grupo van cifrados con una clave que solo tiene tu grupo.',
+			cta: 'Descarga Fyndyr en Google Play',
+			note: 'Gratis. Por ahora solo para Android.'
+		}
+	};
+
+	function pickLanguage() {
+		var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+		for (var i = 0; i < langs.length; i++) {
+			// Match on the primary subtag only, so pl-PL, fr-BE and es-MX all count.
+			var code = String(langs[i] || '').toLowerCase().split(/[-_]/)[0];
+			if (Object.prototype.hasOwnProperty.call(TEXT, code)) {
+				return code;
+			}
+		}
+		return 'en';
+	}
+
+	var lang = pickLanguage();
+	var t = TEXT[lang];
+	document.documentElement.lang = lang;
+	document.title = t.pageTitle;
+	var nodes = document.querySelectorAll('[data-i18n]');
+	for (var i = 0; i < nodes.length; i++) {
+		var value = t[nodes[i].getAttribute('data-i18n')];
+		if (value) {
+			nodes[i].textContent = value;
+		}
+	}
+})();
+</script>
 </body>
 </html>
